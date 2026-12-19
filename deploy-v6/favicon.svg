@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <rect x="0" y="0" width="512" height="512" rx="112" fill="#14223d"/>
+  <g transform="translate(36, 36) scale(0.86)">
+  <!-- Left curly brace { (bold sturdy gold) -->
+  <path d="M 182 88
+           L 146 88
+           C 104 88 92 114 92 152
+           L 92 198
+           C 92 222 80 232 54 234
+           L 48 234
+           L 48 278
+           L 54 278
+           C 80 280 92 290 92 314
+           L 92 360
+           C 92 398 104 424 146 424
+           L 182 424
+           L 182 376
+           L 160 376
+           C 146 376 142 368 142 350
+           L 142 308
+           C 142 280 132 264 114 256
+           C 132 248 142 232 142 204
+           L 142 162
+           C 142 144 146 136 160 136
+           L 182 136 Z"
+        fill="#c9a226"/>
+  <!-- Right curly brace } (exact mirror) -->
+  <path d="M 330 88
+           L 366 88
+           C 408 88 420 114 420 152
+           L 420 198
+           C 420 222 432 232 458 234
+           L 464 234
+           L 464 278
+           L 458 278
+           C 432 280 420 290 420 314
+           L 420 360
+           C 420 398 408 424 366 424
+           L 330 424
+           L 330 376
+           L 352 376
+           C 366 376 370 368 370 350
+           L 370 308
+           C 370 280 380 264 398 256
+           C 380 248 370 232 370 204
+           L 370 162
+           C 370 144 366 136 352 136
+           L 330 136 Z"
+        fill="#c9a226"/>
+  <!-- Golden halo floating cleanly above center dot -->
+  <ellipse cx="256" cy="186" rx="58" ry="18" fill="none" stroke="#c9a226" stroke-width="19"/>
+  <!-- Center angel head circle -->
+  <circle cx="256" cy="296" r="56" fill="#ffffff"/>
+</g>
+</svg>

@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anjosoft · Extensões para o Google Chrome</title>
+<meta name="description" content="A Anjosoft cria extensões e apps leves que tiram o trabalho repetitivo do seu caminho, como a MargemReal ML.">
+<meta name="theme-color" content="#14223d">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=3">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=3">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://anjosoft.net/">
+<meta property="og:title" content="Anjosoft · Extensões para o Google Chrome">
+<meta property="og:description" content="Pequenas extensões que tiram o trabalho repetitivo do seu caminho.">
+<meta property="og:image" content="https://anjosoft.net/assets/og-image.png?v=3">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://anjosoft.net/assets/og-image.png?v=3">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+--navy:#14223d; --navy-2:#1d2f54; --gold:#c9a226; --gold-soft:#e6d9ae;
+--ink:#14223d; --muted:#4A5468; --paper:#F6F4EE; --line:#E2DED3; --white:#FFFFFF;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--white);line-height:1.6;-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.brand-lockup{display:inline-flex;align-items:center;gap:10px;text-decoration:none;white-space:nowrap}
+.brand-lockup .mark{width:40px;height:40px;flex:none;display:block}
+.wm{font-family:Inter,system-ui,sans-serif;font-weight:800;letter-spacing:-.04em;line-height:1;display:inline-flex;align-items:baseline;white-space:nowrap}
+.wm .soft{color:var(--gold)}
+.top .brand{text-decoration:none}
+.hero-mark .ic-wrap{width:86%;aspect-ratio:1}
+/* Cabeçalho */
+.top{background:var(--navy);position:sticky;top:0;z-index:10;border-bottom:1px solid rgba(255,255,255,.06)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:68px;flex-wrap:wrap}
+.top nav{display:flex;gap:4px;flex-wrap:wrap}
+.top nav a{color:#DCE1EA;text-decoration:none;font-weight:500;font-size:15px;padding:10px 12px;border-radius:8px}
+.top nav a:hover{color:var(--white);background:rgba(255,255,255,.07)}
+/* Hero */
+.hero{background:var(--navy);color:var(--white);padding:88px 0 104px;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:56px;align-items:center}
+.eyebrow{display:inline-block;font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+.hero h1{font-size:clamp(38px,5.4vw,62px);line-height:1.06;letter-spacing:-.035em;font-weight:800;margin:16px 0 20px}
+.hero h1 em{font-style:normal;color:var(--gold)}
+.hero p{font-size:clamp(17px,1.6vw,19px);color:#C9D0DD;max-width:540px;margin:0 0 34px}
+.actions{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:12px;font-weight:600;font-size:16px;text-decoration:none;transition:transform .15s ease, background .15s ease}
+.btn:hover{transform:translateY(-1px)}
+.btn-gold{background:var(--gold);color:var(--navy)}
+.btn-gold:hover{background:#d9b338}
+.btn-ghost{color:var(--white);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.35)}
+.btn-ghost:hover{box-shadow:inset 0 0 0 1.5px var(--white)}
+.hero-mark{justify-self:center;width:min(340px,80%);aspect-ratio:1;border-radius:36px;background:var(--navy-2);display:grid;place-items:center;box-shadow:0 30px 80px rgba(0,0,0,.35)}
+/* Seções */
+section{padding:96px 0}
+.section-head{max-width:640px;margin-bottom:48px}
+.section-head h2{font-size:clamp(30px,3.6vw,42px);line-height:1.12;letter-spacing:-.03em;margin:12px 0 14px;font-weight:800}
+.section-head p{color:var(--muted);font-size:18px;margin:0}
+/* Produtos */
+#extensoes{background:var(--paper)}
+.btn-navy{background:var(--navy);color:var(--white)}
+.btn-navy:hover{background:var(--navy-2)}
+.ext{background:var(--white);border:1px solid var(--line);border-radius:24px;padding:40px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px 48px}
+.ext + .ext{margin-top:24px}
+.ext-note a{color:var(--navy);font-weight:600}
+.ext-title{display:flex;align-items:center;gap:18px;margin-bottom:20px}
+.ext-badge{width:64px;height:64px;flex:none;border-radius:16px;background:var(--navy);color:var(--gold);display:grid;place-items:center}
+.ext h3{margin:0;font-size:26px;letter-spacing:-.02em;line-height:1.2}
+.ext-sub{margin:4px 0 0;color:var(--muted);font-size:15px}
+.ext-lead{margin:0 0 28px;font-size:17px;color:#2E3648}
+.ext-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:16px}
+.ext-list li{padding-left:28px;position:relative;color:var(--muted);font-size:15px}
+.ext-list li::before{content:"";position:absolute;left:0;top:7px;width:12px;height:12px;border-radius:50%;border:3px solid var(--gold)}
+.ext-list b{display:block;color:var(--ink);font-size:16px;margin-bottom:2px}
+.ext-note{grid-column:1/-1;margin:0;padding-top:24px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+/* Princípios */
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.card{border:1px solid var(--line);border-radius:20px;padding:28px}
+.card .ic{width:48px;height:48px;border-radius:12px;background:#FBF6E6;display:grid;place-items:center;margin-bottom:18px;color:#8A6D10}
+.card h3{margin:0 0 8px;font-size:20px;letter-spacing:-.02em}
+.card p{margin:0;color:var(--muted)}
+/* Contato */
+.contact{text-align:center;max-width:640px;margin:0 auto}
+.contact h2{font-size:clamp(30px,3.6vw,42px);letter-spacing:-.03em;margin:12px 0 14px;font-weight:800;line-height:1.12}
+.contact p{color:var(--muted);font-size:18px;margin:0 0 30px}
+.contact .actions{justify-content:center}
+.btn-line{color:var(--navy);box-shadow:inset 0 0 0 1.5px var(--line)}
+.btn-line:hover{box-shadow:inset 0 0 0 1.5px var(--navy)}
+footer{border-top:1px solid var(--line);padding:28px 0}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:14px}
+footer .brand-lockup .mark{width:28px;height:28px}
+@media (max-width:860px){
+.hero{padding:56px 0 72px}
+.hero .wrap{grid-template-columns:1fr;gap:40px}
+.hero-mark{width:min(240px,70%);order:-1;justify-self:start}
+.grid3{grid-template-columns:1fr}
+.ext{grid-template-columns:1fr;padding:28px;gap:28px}
+section{padding:72px 0}
+}
+@media (max-width:520px){
+.top{position:static}
+.top .wrap{padding-top:12px;padding-bottom:6px}
+.top nav a{padding:10px 8px;font-size:14px}
+.btn{width:100%}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+</style>
+</head>
+<body>
+<header class="top">
+<div class="wrap">
+<a class="brand brand-lockup" href="#inicio" aria-label="Anjosoft, início">
+<svg class="mark" viewBox="0 0 512 512" aria-hidden="true">
+<path d="M 182 88 L 146 88 C 104 88 92 114 92 152 L 92 198 C 92 222 80 232 54 234 L 48 234 L 48 278 L 54 278 C 80 280 92 290 92 314 L 92 360 C 92 398 104 424 146 424 L 182 424 L 182 376 L 160 376 C 146 376 142 368 142 350 L 142 308 C 142 280 132 264 114 256 C 132 248 142 232 142 204 L 142 162 C 142 144 146 136 160 136 L 182 136 Z" fill="#c9a226"/>
+<path d="M 330 88 L 366 88 C 408 88 420 114 420 152 L 420 198 C 420 222 432 232 458 234 L 464 234 L 464 278 L 458 278 C 432 280 420 290 420 314 L 420 360 C 420 398 408 424 366 424 L 330 424 L 330 376 L 352 376 C 366 376 370 368 370 350 L 370 308 C 370 280 380 264 398 256 C 380 248 370 232 370 204 L 370 162 C 370 144 366 136 352 136 L 330 136 Z" fill="#c9a226"/>
+<ellipse cx="256" cy="186" rx="58" ry="18" fill="none" stroke="#c9a226" stroke-width="19"/>
+<circle cx="256" cy="296" r="56" fill="#ffffff"/>
+</svg>
+<span class="wm" style="font-size:28px;color:#fff">anjo<span class="soft">soft</span></span>
+</a>
+<nav aria-label="Principal">
+<a href="#extensoes">Produtos</a>
+<a href="#contato">Contato</a>
+</nav>
+</div>
+</header>
+<main id="inicio">
+<section class="hero">
+<div class="wrap">
+<div>
+<span class="eyebrow">Extensões e apps para o navegador</span>
+<h1>Um <em>anjo da guarda</em> no seu navegador.</h1>
+<p>A Anjosoft cria extensões e apps leves que tiram o trabalho repetitivo do seu caminho, para você gastar tempo no que importa.</p>
+<div class="actions">
+<a class="btn btn-gold" href="#extensoes">Ver os produtos</a>
+<a class="btn btn-ghost" href="#contato">Fale com a gente</a>
+</div>
+</div>
+<div class="hero-mark"><div class="ic-wrap"><svg viewBox="0 0 512 512" width="100%" height="100%" aria-hidden="true"><rect width="512" height="512" rx="104" fill="#14223d"/><path d="M 182 88 L 146 88 C 104 88 92 114 92 152 L 92 198 C 92 222 80 232 54 234 L 48 234 L 48 278 L 54 278 C 80 280 92 290 92 314 L 92 360 C 92 398 104 424 146 424 L 182 424 L 182 376 L 160 376 C 146 376 142 368 142 350 L 142 308 C 142 280 132 264 114 256 C 132 248 142 232 142 204 L 142 162 C 142 144 146 136 160 136 L 182 136 Z" fill="#c9a226"/><path d="M 330 88 L 366 88 C 408 88 420 114 420 152 L 420 198 C 420 222 432 232 458 234 L 464 234 L 464 278 L 458 278 C 432 280 420 290 420 314 L 420 360 C 420 398 408 424 366 424 L 330 424 L 330 376 L 352 376 C 366 376 370 368 370 350 L 370 308 C 370 280 380 264 398 256 C 380 248 370 232 370 204 L 370 162 C 370 144 366 136 352 136 L 330 136 Z" fill="#c9a226"/><ellipse cx="256" cy="186" rx="58" ry="18" fill="none" stroke="#c9a226" stroke-width="19"/><circle cx="256" cy="296" r="56" fill="#ffffff"/></svg></div></div>
+</div>
+</section>
+<section id="extensoes">
+<div class="wrap">
+<div class="section-head">
+<span class="eyebrow">Produtos</span>
+<h2>Já disponível na Chrome Web Store.</h2>
+<p>Nossa primeira extensão é para quem vende no Mercado Livre. Outras ferramentas estão a caminho.</p>
+</div>
+<article class="ext">
+<div class="ext-main">
+<div class="ext-title">
+<div class="ext-badge"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></div>
+<div>
+<h3>MargemReal ML</h3>
+<p class="ext-sub">Calculadora de Lucro e Raio-X Mercado Livre</p>
+</div>
+</div>
+<p class="ext-lead">Mostra o lucro líquido, a margem, o ROI e quanto cai no Mercado Pago direto no anúncio, já contando comissão da categoria, frete, reputação, impostos do Simples Nacional, embalagem e Mercado Ads.</p>
+<div class="actions">
+<a class="btn btn-gold" href="https://chromewebstore.google.com/detail/djgdffgefgdjofpcabjognagjjajbenl" target="_blank" rel="noopener">Instalar no Chrome</a>
+<a class="btn btn-line" href="/margem-real-ml/">Página do produto</a>
+</div>
+</div>
+<ul class="ext-list">
+<li><b>Lucro real em cada anúncio</b>Margem, ROI e o valor que cai no Mercado Pago.</li>
+<li><b>Alerta dos R$ 79</b>Avisa quando o preço entra no frete grátis obrigatório.</li>
+<li><b>Preço reverso</b>Descubra o preço para chegar na margem que você quer.</li>
+<li><b>Raio-X da busca</b>Média, mediana, faixa de preço e quantos anúncios são Full, com frete grátis ou patrocinados.</li>
+<li><b>Guarda de margem em promoções</b>Alertas em semáforo antes de entrar numa promoção. No plano Pro.</li>
+</ul>
+<p class="ext-note">Seus dados ficam no seu navegador e a extensão nunca pede a senha do Mercado Livre. Não tem ligação com o Mercado Livre. <a href="/margem-real-ml/privacidade.html">Política de privacidade</a></p>
+</article>
+</div>
+</section>
+<section>
+<div class="wrap">
+<div class="section-head">
+<span class="eyebrow">Como pensamos</span>
+<h2>Extensões pequenas, que resolvem de verdade.</h2>
+</div>
+<div class="grid3">
+<article class="card">
+<div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg></div>
+<h3>Fazem uma coisa bem feita</h3>
+<p>Cada extensão resolve um problema específico, sem menus infinitos nem configuração complicada.</p>
+</article>
+<article class="card">
+<div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></div>
+<h3>Leves</h3>
+<p>Feitas para não pesar no navegador: você instala e esquece que estão ali, até precisar delas.</p>
+</article>
+<article class="card">
+<div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5a2 2 0 0 0 2 2h1"/><path d="M16 3h1a2 2 0 0 1 2 2v5a2 2 0 0 0 2 2 2 2 0 0 0-2 2v5a2 2 0 0 1-2 2h-1"/></svg></div>
+<h3>Feitas por quem programa</h3>
+<p>Nascem das tarefas chatas que a gente mesmo enfrenta no dia a dia de trabalho.</p>
+</article>
+</div>
+</div>
+</section>
+<section id="contato">
+<div class="wrap contact">
+<span class="eyebrow">Contato</span>
+<h2>Vamos conversar.</h2>
+<p>Tem uma ideia de extensão, uma dúvida ou uma sugestão? Fale com a gente.</p>
+<div class="actions">
+<a class="btn btn-navy" href="mailto:suporte@anjosoft.net">Enviar e-mail</a>
+<a class="btn btn-line" href="https://www.youtube.com/@anjosoftnet" target="_blank" rel="noopener">Canal no YouTube</a>
+<a class="btn btn-line" href="https://www.instagram.com/anjosoftnet/" target="_blank" rel="noopener">Instagram</a>
+</div>
+</div>
+</section>
+</main>
+<footer>
+<div class="wrap">
+<span class="brand-lockup" aria-label="Anjosoft">
+<svg class="mark" viewBox="0 0 512 512" aria-hidden="true">
+<path d="M 182 88 L 146 88 C 104 88 92 114 92 152 L 92 198 C 92 222 80 232 54 234 L 48 234 L 48 278 L 54 278 C 80 280 92 290 92 314 L 92 360 C 92 398 104 424 146 424 L 182 424 L 182 376 L 160 376 C 146 376 142 368 142 350 L 142 308 C 142 280 132 264 114 256 C 132 248 142 232 142 204 L 142 162 C 142 144 146 136 160 136 L 182 136 Z" fill="#c9a226"/>
+<path d="M 330 88 L 366 88 C 408 88 420 114 420 152 L 420 198 C 420 222 432 232 458 234 L 464 234 L 464 278 L 458 278 C 432 280 420 290 420 314 L 420 360 C 420 398 408 424 366 424 L 330 424 L 330 376 L 352 376 C 366 376 370 368 370 350 L 370 308 C 370 280 380 264 398 256 C 380 248 370 232 370 204 L 370 162 C 370 144 366 136 352 136 L 330 136 Z" fill="#c9a226"/>
+<ellipse cx="256" cy="186" rx="58" ry="18" fill="none" stroke="#c9a226" stroke-width="19"/>
+<circle cx="256" cy="296" r="56" fill="#14223d"/>
+</svg>
+<span class="wm" style="font-size:21px;color:#14223d">anjo<span class="soft">soft</span></span>
+</span>
+<span>© <span id="ano">2026</span> Anjosoft. Todos os direitos reservados.</span>
+</div>
+</footer>
+<script>document.getElementById('ano').textContent=new Date().getFullYear();</script>
+</body>
+</html>
